@@ -122,4 +122,5 @@ One owl, six moods: `hello`, `cheer`, `smile`, `cozy`, `search`, `idea` (any par
   twinkles once. Hovering or tapping the owl replays a wave and a blink. All of it is off under `prefers-reduced-motion`.
 - Decorative by default (`aria-hidden`); pass `label` to have it announced.
 #   a s i f _ q u i z - v 1  
+ #   a s i f _ q u i z - v 1  
  
