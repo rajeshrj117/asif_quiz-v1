@@ -253,17 +253,7 @@ export default function Result({ result: r, history = null, features, isAdmin, j
       {/* ---------- Coach (unchanged logic) ---------- */}
       <div className="card mb-4 ai-advice d-none">
         <Mascot className="ai-mascot" size={92} mood={tier === 'great' ? 'cheer' : tier === 'good' ? 'smile' : 'cozy'} />
-        <div>
-          <span className="eyebrow">ASIF LEARNING COACH</span>
-          <h3>Preparation recommendations</h3>
-          {coach ? <p>{coach}</p> : (
-            <>
-              <p>{advice}</p>
-              <ul><li>Review the explanations for every incorrect answer.</li><li>Practise 10–15 questions from <b>{r.category}</b> each day.</li><li>Repeat this category test and compare your next score.</li></ul>
-              {features.ai && !isAdmin && <AnimatedButton variant="secondary" icon={Sparkles} loading={loading} loadingText="Thinking…" onClick={getCoach}>Get personalised AI coaching</AnimatedButton>}
-            </>
-          )}
-        </div>
+     
       </div>
       <button className="btn btn-primary" onClick={onBack}><ArrowLeft size={17} /> {backLabel}</button>
     </div>
