@@ -1,0 +1,137 @@
+/* ==========================================================
+   INTERACTIONS — hover, click feedback, scale and colour transitions,
+   plus card entrance / elevation / progress animation.
+
+   Loaded AFTER kit.css on purpose: it lifts plain `.btn`, chips, options
+   and cards (which screens use directly) to the same feel as AnimatedButton,
+   and gives the kit's own buttons a slight scale on hover.
+
+   Rules of the road
+   · Only transform / opacity / colour / shadow are animated (cheap, no layout shift).
+   · Hover movement is wrapped in (hover:hover) so touch screens never get "stuck" hover states.
+   · Durations come from tokens, which are 0s under prefers-reduced-motion;
+     keyframe animations are switched off explicitly at the bottom.
+   ========================================================== */
+
+/* ---------- 1. Buttons ---------- */
+/* One smooth, explicit transition list instead of `all` (also covers colour fades). */
+.btn:not(.btn-anim){
+  transition:
+    background-color var(--duration-base) var(--ease),
+    color var(--duration-base) var(--ease),
+    border-color var(--duration-base) var(--ease),
+    box-shadow var(--duration-base) var(--ease),
+    filter var(--duration-base) var(--ease),
+    transform var(--duration-fast) var(--ease-out);
+}
+.btn svg{transition:transform var(--duration-base) var(--ease-out)}
+
+/* click feedback ring colour per variant */
+.btn{--press:color-mix(in srgb,var(--c-primary) 24%,transparent)}
+.btn-danger{--press:color-mix(in srgb,var(--c-danger) 26%,transparent)}
+.btn-text{--press:color-mix(in srgb,var(--c-primary) 14%,transparent)}
+
+@media (hover:hover) and (pointer:fine){
+  /* slight scale + lift. Text buttons only fade colour (they have no body to lift). */
+  .btn:not(.btn-text):not(.btn-anim):hover:not(:disabled){transform:translateY(-1px) scale(1.02)}
+  .btn-primary:not(.btn-anim):hover:not(:disabled),
+  .btn-gradient:not(.btn-anim):hover:not(:disabled){box-shadow:0 10px 22px color-mix(in srgb,var(--c-primary) 32%,transparent)}
+  .btn-danger:not(.btn-anim):hover:not(:disabled){box-shadow:0 10px 22px color-mix(in srgb,var(--c-danger) 32%,transparent)}
+  .btn-gradient:not(.btn-anim):hover:not(:disabled){filter:brightness(1.07)}
+  .btn-secondary:not(.btn-anim):hover:not(:disabled){box-shadow:0 6px 14px color-mix(in srgb,var(--c-primary) 14%,transparent)}
+  .btn:not(.btn-anim):hover:not(:disabled) svg{transform:scale(1.12)}
+  /* kit AnimatedButton: add the same slight scale to its lift (same selector as kit.css, loaded later) */
+  .btn-anim:hover:not(:disabled):not([aria-disabled=true]){transform:translateY(-1px) scale(1.02)}
+  .btn-text.btn-anim:hover:not(:disabled):not([aria-disabled=true]){transform:none}
+}
+
+/* press: squish + a soft ring that fades out again on release */
+.btn:not(.btn-text):not(.btn-anim):active:not(:disabled),
+.btn-text:not(.btn-anim):active:not(:disabled){transform:scale(.97);box-shadow:0 0 0 4px var(--press);transition-duration:60ms}
+.btn-icon{transition:background-color var(--duration-fast) var(--ease),color var(--duration-fast) var(--ease),transform var(--duration-fast) var(--ease-spring),box-shadow var(--duration-base) var(--ease)}
+@media (hover:hover) and (pointer:fine){.btn-icon:hover:not(:disabled){transform:scale(1.1)}}
+.btn-icon:active:not(:disabled){transform:scale(.9);box-shadow:0 0 0 4px color-mix(in srgb,var(--c-primary) 16%,transparent);transition-duration:60ms}
+.btn-icon.danger:active:not(:disabled){box-shadow:0 0 0 4px color-mix(in srgb,var(--c-danger) 18%,transparent)}
+
+/* links fade colour instead of snapping */
+a{transition:color var(--duration-base) var(--ease),opacity var(--duration-base) var(--ease)}
+
+/* ---------- 2. Chips, segmented control, answer options ---------- */
+button.chip,.segmented button,.option{
+  transition:
+    background-color var(--duration-base) var(--ease),
+    color var(--duration-base) var(--ease),
+    border-color var(--duration-base) var(--ease),
+    box-shadow var(--duration-base) var(--ease),
+    transform var(--duration-fast) var(--ease-spring);
+}
+@media (hover:hover) and (pointer:fine){
+  button.chip:hover{transform:translateY(-1px) scale(1.04);box-shadow:var(--shadow-sm)}
+  .segmented button:not(.is-on):hover{background:color-mix(in srgb,var(--c-primary) 8%,transparent);color:var(--c-primary)}
+  .option:hover:not(:disabled){transform:translateY(-1px) scale(1.01);box-shadow:var(--shadow-sm)}
+  .option:not([class*="is-"]):hover:not(:disabled){background:var(--c-surface-alt)}
+}
+button.chip:active,.segmented button:active,.option:active:not(:disabled){transform:scale(.96);transition-duration:60ms}
+/* selecting something gives a little "pop" (plays the moment the class is added) */
+button.chip.is-on,.segmented button.is-on,.option.is-selected{animation:ix-pop .32s var(--ease-spring)}
+@keyframes ix-pop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+/* table rows + list rows fade their background / nudge */
+.table tbody tr{transition:background-color var(--duration-base) var(--ease)}
+.activity,.category-item{transition:transform var(--duration-base) var(--ease-out),background-color var(--duration-base) var(--ease)}
+.activity strong{transition:color var(--duration-base) var(--ease)}
+.activity-icon{transition:transform var(--duration-base) var(--ease-spring),background-color var(--duration-base) var(--ease),color var(--duration-base) var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .activity:hover,.category-item:hover{transform:translateX(3px)}
+  .activity:hover .activity-icon{transform:scale(1.12);background:var(--c-primary);color:#fff}
+  .activity:hover strong{color:var(--c-primary-dark)}
+}
+
+/* ---------- 3. Cards ---------- */
+/* Every card gets a soft shadow + border tint on hover (colour/shadow only, so big panels never "jump"). */
+.card{transition:box-shadow var(--duration-slow) var(--ease),border-color var(--duration-slow) var(--ease),transform var(--duration-base) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  .card:not(.stat-card--anim):not(.card-hover):hover{box-shadow:var(--shadow-sm);border-color:color-mix(in srgb,var(--c-primary) 14%,var(--c-line))}
+  /* tile-style cards (category cards etc.) lift and scale slightly more */
+  .card-hover:hover{transform:translateY(-4px) scale(1.012);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--c-primary) 30%,var(--c-line))}
+  .card-hover:hover .cat-icon{transform:scale(1.1) rotate(-6deg)}
+}
+.card-hover:active{transform:translateY(-1px) scale(.99);transition-duration:80ms}
+.cat-icon{transition:transform var(--duration-base) var(--ease-spring)}
+
+/* ---------- 4. Progress bars ---------- */
+/* Plain `.progress` bars (exam progress, category completion…) grow in from the left on first paint.
+   Width changes after that keep using the existing width transition. AnimatedProgressBar
+   (.pbar) already animates itself, and indeterminate bars have their own motion, so both are skipped. */
+.progress>i:not(.indeterminate){transform-origin:left center;animation:ix-grow .9s var(--ease-out) .15s backwards}
+.pbar .progress>i{animation:none}
+@keyframes ix-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* a bar that reaches 100% gives one small "done" glow */
+.pbar .progress>i:not(.is-active):not(.indeterminate){animation:ix-done .9s var(--ease-out) 1s backwards}
+@keyframes ix-done{0%{filter:brightness(1)}40%{filter:brightness(1.25)}100%{filter:brightness(1)}}
+
+/* ---------- 5. Dashboard: staggered section entrance ---------- */
+/* Wrap the dashboard sections in <div class="dash-flow">. Each direct child gets a position number
+   (--sec) and appears 80 ms after the one before it. Cards INSIDE a section keep their own
+   stagger (stat cards, categories, recent results) but start after their section's delay. */
+.dash-flow>*{--sec:0}
+.dash-flow>:nth-child(2){--sec:1}.dash-flow>:nth-child(3){--sec:2}.dash-flow>:nth-child(4){--sec:3}
+.dash-flow>:nth-child(5){--sec:4}.dash-flow>:nth-child(6){--sec:5}.dash-flow>:nth-child(7){--sec:6}
+.dash-flow>:nth-child(n+8){--sec:7}
+.dash-flow>*{--base:calc(var(--sec) * 80ms)}
+/* sections that animate themselves */
+.dash-flow>.anim-fade-up,.dash-flow>.anim-pop{animation-delay:var(--base)}
+/* sections with no entrance of their own (e.g. the "Recent results" card) */
+.dash-flow>.card:not([class*="anim-"]){animation:kit-fade-up var(--duration-enter) var(--ease-out) var(--base) backwards}
+/* containers whose inner cards stagger: add the section delay on top of each card's own index */
+.dash-flow>:not(.anim-fade-up):not(.anim-pop) .anim-fade-up,
+.dash-flow>:not(.anim-fade-up):not(.anim-pop) .anim-pop{animation-delay:calc(var(--base) + var(--i,0) * var(--stagger))}
+/* a heading wrapper fades with its section */
+.dash-flow>.scroll-anchor{animation:kit-fade-up var(--duration-enter) var(--ease-out) var(--base) backwards}
+
+@media (prefers-reduced-motion:reduce){
+  .btn,.btn-icon,button.chip,.segmented button,.option,.card,.card-hover,.activity,.category-item{transform:none!important}
+  button.chip.is-on,.segmented button.is-on,.option.is-selected,
+  .progress>i,.pbar .progress>i,.dash-flow>*{animation:none!important}
+  .dash-flow .anim-fade-up,.dash-flow .anim-pop{animation-delay:0s!important}
+}

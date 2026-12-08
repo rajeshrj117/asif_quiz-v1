@@ -1,0 +1,32 @@
+/* ==========================================================
+   SOUND CONTROLS — top-bar toggle, settings switch, volume, previews. Tokens only.
+   ========================================================== */
+.sound-toggle{
+  display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid var(--c-line);border-radius:var(--radius-full);
+  background:var(--c-surface);color:var(--c-muted);cursor:pointer;
+  transition:background var(--duration-base) var(--ease),color var(--duration-base) var(--ease),transform var(--duration-base) var(--ease);
+}
+.sound-toggle:hover{background:var(--c-bg);color:var(--c-navy);transform:translateY(-1px)}
+.sound-toggle.is-on{background:var(--c-primary-soft);border-color:var(--c-primary);color:var(--c-primary)}
+.sound-toggle:focus-visible,.switch:focus-visible,.sound-range:focus-visible{outline:3px solid var(--c-turquoise);outline-offset:2px}
+.top-right{display:flex;align-items:center;gap:var(--space-3)}
+
+.switch{
+  position:relative;display:inline-flex;align-items:center;gap:var(--space-2);flex:none;min-width:76px;height:34px;padding:0 var(--space-3) 0 40px;
+  border:1px solid var(--c-line);border-radius:var(--radius-pill);background:var(--c-bg);color:var(--c-muted);
+  font:800 var(--text-sm) var(--font-body);cursor:pointer;transition:background var(--duration-base) var(--ease),color var(--duration-base) var(--ease);
+}
+.switch-knob{position:absolute;left:4px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:var(--radius-full);background:var(--c-subtle);transition:transform var(--duration-base) var(--ease-spring),background var(--duration-base) var(--ease)}
+.switch.is-on{background:var(--c-primary);border-color:var(--c-primary);color:#fff;padding:0 40px 0 var(--space-3)}
+.switch.is-on .switch-knob{transform:translateX(42px);background:#fff}
+
+.sound-range{width:min(220px,100%);accent-color:var(--c-primary);cursor:pointer}
+.sound-range:disabled{opacity:.45;cursor:not-allowed}
+.settings-row[aria-disabled="true"] label{color:var(--c-muted)}
+.sound-previews{display:flex;flex-direction:column;gap:var(--space-2);padding-top:var(--space-4)}
+.sound-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-2)}
+.sound-preview{justify-content:flex-start;min-width:0;text-align:left;white-space:normal;line-height:1.25}
+.sound-preview svg{flex:none}
+
+@media (max-width:760px){.top-right{gap:var(--space-2)}}
+@media (prefers-reduced-motion:reduce){.sound-toggle,.switch,.switch-knob{transition:none}}

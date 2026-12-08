@@ -1,0 +1,60 @@
+/* ==========================================================
+   MASCOT — owl illustration (kit/Mascot.jsx).
+   Calm by design: every animation is short-lived. Nothing loops forever.
+     settle  once, 0.7 s
+     float   3 slow cycles (~18 s) then rests
+     wave    once on load (poses that wave); replays on hover / tap
+     blink   3 blinks, then rests; replays on hover / tap
+     sparkle one gentle twinkle, then stay lit
+   ========================================================== */
+.mascot{
+  --mascot-size:160px;
+  width:var(--mascot-size);max-width:100%;flex:none;
+  filter:drop-shadow(0 12px 16px color-mix(in srgb,var(--c-navy) 26%,transparent));
+  animation:mc-settle .7s var(--ease-out) backwards,mc-float 6s var(--ease) 1s 3;
+}
+.mascot svg{display:block;width:100%;height:auto;overflow:visible}
+
+.mc-eyes{transform-box:fill-box;transform-origin:center;animation:mc-blink 5.5s ease-in-out 2s 3}
+.mc-eyes.is-replay{animation:mc-blink-once .35s ease-in-out .15s 1}
+
+.mc-wing{transform-box:view-box}
+.mc-wing-l{transform-origin:66px 128px}
+.mc-wing-r{transform-origin:174px 128px}
+.mc-wing-l--up{transform:rotate(140deg)}
+.mc-wing-r--up{transform:rotate(-140deg)}
+.mc-wing-l--wave.is-play{animation:mc-wave 2.8s var(--ease) 1.1s 1 backwards}
+.mc-wing-l--wave.is-play.is-replay{animation-delay:0s}
+.mc-wing-l--up.is-play{animation:mc-flap-l 1.6s var(--ease-out) .5s 1 backwards}
+.mc-wing-r--up.is-play{animation:mc-flap-r 1.6s var(--ease-out) .5s 1 backwards}
+.mc-wing-l--up.is-play.is-replay,.mc-wing-r--up.is-play.is-replay{animation-delay:0s}
+
+.mc-bubble{transform-box:fill-box;transform-origin:0% 100%;animation:mc-bubble .5s var(--ease-spring) .9s backwards}
+.mc-spark{transform-box:fill-box;transform-origin:center;animation:mc-twinkle 1.8s var(--ease) 1s 2 backwards}
+.mc-spark.s2{animation-delay:1.4s}
+.mc-spark.s3{animation-delay:1.8s}
+
+@keyframes mc-settle{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes mc-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes mc-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes mc-blink-once{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
+@keyframes mc-wave{0%,100%{transform:rotate(0)}18%{transform:rotate(125deg)}30%{transform:rotate(150deg)}42%{transform:rotate(118deg)}54%{transform:rotate(150deg)}66%{transform:rotate(122deg)}84%{transform:rotate(0)}}
+@keyframes mc-flap-l{0%{transform:rotate(55deg)}30%{transform:rotate(152deg)}50%{transform:rotate(126deg)}70%{transform:rotate(152deg)}100%{transform:rotate(140deg)}}
+@keyframes mc-flap-r{0%{transform:rotate(-55deg)}30%{transform:rotate(-152deg)}50%{transform:rotate(-126deg)}70%{transform:rotate(-152deg)}100%{transform:rotate(-140deg)}}
+@keyframes mc-bubble{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes mc-twinkle{0%{opacity:.25;transform:scale(.5)}50%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+
+/* ---------- Placements ---------- */
+.ai-mascot{align-self:flex-start;margin:calc(var(--space-2) * -1) 0 calc(var(--space-2) * -1) calc(var(--space-2) * -1)}
+.start-mascot{margin:0 auto var(--space-3)}
+.auth-mascot{margin:var(--space-6) 0 0 auto;--mascot-size:150px}
+@media (max-height:820px){.auth-mascot{display:none}}
+@media (max-width:560px){.ai-mascot{--mascot-size:68px!important}}
+
+/* ---------- Empty states ---------- */
+.empty-state--mascot .mascot{margin-bottom:var(--space-2)}
+
+@media (prefers-reduced-motion:reduce){
+  .mascot,.mascot *{animation:none!important}
+  .mc-wing-l--up{transform:rotate(140deg)}
+}

@@ -1,0 +1,167 @@
+/* ==========================================================
+   ASIF design tokens — single source of truth for colour.
+   Change a value here and the whole UI follows.
+   ========================================================== */
+:root{
+  /* Brand */
+  --c-primary:#4361EE;
+  --c-purple:#7950F2;
+  --c-turquoise:#20C9C3;
+  --c-orange:#FF9F43;
+  --c-yellow:#FFD166;
+  --c-green:#2ECC71;
+
+  /* Hover / pressed shade of primary */
+  --c-primary-dark:#3550D6;
+
+  /* Soft tints (backgrounds for icons, pills, notes) */
+  --c-primary-soft:#EDF0FE;
+  --c-purple-soft:#F1ECFE;
+  --c-turquoise-soft:#E2F8F7;
+  --c-orange-soft:#FFF2E2;
+  --c-yellow-soft:#FFF6DB;
+  --c-green-soft:#E3F8EC;
+
+  /* Ink: darker shades for text/icons that sit on the soft tints (AA contrast) */
+  --c-purple-ink:#5B35C9;
+  --c-turquoise-ink:#0E8C87;
+  --c-orange-ink:#B3600F;
+  --c-yellow-ink:#8A6400;
+  --c-green-ink:#1C8A4C;
+
+  /* Neutrals */
+  --c-navy:#1B2559;        /* dark navy — headings, body text, sidebar */
+  --c-muted:#5F6B8F;       /* secondary text */
+  --c-line:#E4E8F5;        /* borders / dividers */
+  --c-bg:#F5F7FF;          /* soft blue-white page background */
+  --c-surface:#FFFFFF;     /* cards */
+
+  /* Extra text / surface roles */
+  --c-subtle:#7B86AB;       /* tertiary text, placeholders, icons */
+  --c-on-navy:#E8ECFB;      /* text on dark navy surfaces */
+  --c-on-navy-muted:#AAB5E0;/* secondary text on dark navy surfaces */
+  --c-surface-alt:#F9FAFF;  /* zebra / hover rows, subtle panels */
+  --c-overlay:color-mix(in srgb,var(--c-navy) 45%,transparent);
+
+  /* Danger */
+  --c-danger:#E5484D;
+  --c-danger-ink:#B3262C;
+  --c-danger-soft:#FFECEC;
+}
+
+/* ==========================================================
+   Typography
+   Headings: Poppins · Body & UI: Nunito (both loaded in styles.css)
+   ========================================================== */
+:root{
+  --font-heading:'Poppins','Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-body:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+
+/* ==========================================================
+   Spacing — 4px base scale. Use these for gap / padding / margin.
+   ========================================================== */
+:root{
+  --space-1:4px;  --space-2:8px;  --space-3:12px; --space-4:16px;
+  --space-5:20px; --space-6:24px; --space-8:32px; --space-10:40px;
+  --space-12:48px;--space-16:64px;
+  --sidebar-w:268px;
+}
+
+/* ==========================================================
+   Border radius
+   ========================================================== */
+:root{
+  --radius-xs:4px;   /* code chips, tiny tags */
+  --radius-sm:8px;   /* small buttons, tabs */
+  --radius-md:12px;  /* inputs, buttons, stat icons */
+  --radius-lg:16px;  /* cards, panels, modals */
+  --radius-xl:24px;  /* login card, hero blocks */
+  --radius-pill:999px;
+  --radius-full:50%;
+}
+
+/* ==========================================================
+   Shadows (all tinted with the navy so they feel on-brand)
+   ========================================================== */
+:root{
+  --shadow-sm:0 2px 8px color-mix(in srgb,var(--c-navy) 8%,transparent);
+  --shadow-md:0 8px 24px color-mix(in srgb,var(--c-navy) 10%,transparent);
+  --shadow-lg:0 18px 50px color-mix(in srgb,var(--c-navy) 14%,transparent);
+  --shadow-xl:0 24px 80px color-mix(in srgb,var(--c-navy) 36%,transparent);
+  --shadow-side:15px 0 40px color-mix(in srgb,var(--c-navy) 20%,transparent);
+  --shadow-primary:0 6px 16px color-mix(in srgb,var(--c-primary) 28%,transparent);
+  --ring:0 0 0 3px color-mix(in srgb,var(--c-primary) 22%,transparent); /* focus ring */
+}
+
+/* ==========================================================
+   Gradients
+   ========================================================== */
+:root{
+  --gradient-primary:linear-gradient(135deg,var(--c-primary),var(--c-purple));
+  --gradient-hero:linear-gradient(110deg,var(--c-navy),var(--c-primary));
+  --gradient-progress:linear-gradient(90deg,var(--c-turquoise),var(--c-primary));
+  --gradient-soft:
+    radial-gradient(circle at 15% 15%,var(--c-turquoise-soft) 0,transparent 32%),
+    radial-gradient(circle at 90% 85%,var(--c-purple-soft) 0,transparent 30%),
+    var(--c-bg);
+  --gradient-auth:
+    radial-gradient(900px 600px at 85% -10%,color-mix(in srgb,var(--c-turquoise) 33%,transparent),transparent 60%),
+    radial-gradient(700px 520px at 0% 110%,color-mix(in srgb,var(--c-purple) 40%,transparent),transparent 60%),
+    linear-gradient(135deg,var(--c-navy) 0%,var(--c-primary) 100%);
+}
+
+/* ==========================================================
+   Transitions
+   ========================================================== */
+:root{
+  --ease:cubic-bezier(.4,0,.2,1);
+  --duration-fast:.15s;
+  --duration-base:.2s;
+  --duration-slow:.4s;
+  --transition-fast:all var(--duration-fast) var(--ease);
+  --transition-base:all var(--duration-base) var(--ease);
+}
+@media (prefers-reduced-motion:reduce){
+  :root{--duration-fast:0s;--duration-base:0s;--duration-slow:0s}
+}
+
+/* ==========================================================
+   Responsive breakpoints
+   CSS variables can't be used inside @media, so these are the
+   fixed values used across styles.css — keep new rules on them:
+     xs  max-width: 420px   small phones
+     sm  max-width: 520px   phones
+     md  max-width: 760px   tablets / mobile nav
+     lg  max-width: 1100px  small laptops
+   ========================================================== */
+
+/* ==========================================================
+   Type scale (font sizes)
+   ========================================================== */
+:root{
+  --text-xs:12px;  --text-sm:13px;  --text-md:14px;  --text-base:15px;
+  --text-lg:17px;  --text-xl:21px;  --text-2xl:26px; --text-3xl:34px;
+}
+
+/* ==========================================================
+   Motion + premium surfaces (used by the UI kit in src/kit)
+   ========================================================== */
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);       /* entrances, lifts */
+  --ease-spring:cubic-bezier(.34,1.56,.64,1); /* pops, toasts, badges */
+  --duration-enter:.45s;                      /* entrance animations */
+  --stagger:60ms;                             /* per-item delay for lists/grids */
+
+  /* Extra gradients — every pair keeps white text at readable contrast */
+  --gradient-sunset:linear-gradient(135deg,var(--c-orange-ink),var(--c-danger-ink));
+  --gradient-ocean:linear-gradient(135deg,var(--c-navy),var(--c-turquoise-ink));
+  --gradient-mint:linear-gradient(135deg,var(--c-green-ink),color-mix(in srgb,var(--c-turquoise-ink) 65%,var(--c-navy)));
+  --gradient-shimmer:linear-gradient(90deg,
+    color-mix(in srgb,var(--c-line) 70%,var(--c-bg)) 25%,
+    color-mix(in srgb,var(--c-line) 25%,#fff) 50%,
+    color-mix(in srgb,var(--c-line) 70%,var(--c-bg)) 75%);
+}
+@media (prefers-reduced-motion:reduce){
+  :root{--duration-enter:0s}
+}

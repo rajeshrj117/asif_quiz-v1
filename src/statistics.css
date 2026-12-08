@@ -1,0 +1,18 @@
+/* ==========================================================
+   STATISTICS CARDS — student dashboard.
+   Row 1: three compact cards · Row 2: two wider cards with a progress bar.
+   ========================================================== */
+.stats-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-4);margin-bottom:var(--space-6)}
+.stats-cards>*{min-width:0}
+.stats-cards>:nth-child(-n+3){grid-column:span 2}
+.stats-cards>:nth-child(n+4){grid-column:span 3}
+
+/* StatCard with a progress bar: the text column fills the card so the bar has room */
+.stat-card--progress>div:last-child{flex:1}
+.stat-card--progress .pbar{margin:var(--space-1) 0}
+
+@media (max-width:760px){
+  .stats-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+  .stats-cards>*{grid-column:span 2!important}
+  .stats-cards>:nth-child(-n+2){grid-column:span 1!important}
+}

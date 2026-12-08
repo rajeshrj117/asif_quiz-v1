@@ -1,0 +1,49 @@
+/* ==========================================================
+   MOTION — shared keyframes and entrance utilities.
+   No animation library: everything is CSS, driven by tokens.css.
+
+   Entrance:   <div class="anim-fade-up" style="--i:2">   (or stagger(2) in JSX)
+   Utilities:  .anim-fade-up · .anim-fade-in · .anim-pop · .spin · .sr-only
+
+   Entrances use fill-mode `backwards` (not `both`) on purpose: once the
+   animation ends, normal styles take over again, so :hover transforms
+   on the same element keep working.
+   ========================================================== */
+
+@keyframes kit-fade-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes kit-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes kit-pop{0%{opacity:0;transform:scale(.72)}60%{opacity:1;transform:scale(1.06)}100%{transform:none}}
+@keyframes kit-spin{to{transform:rotate(360deg)}}
+@keyframes kit-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes kit-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes kit-shine{from{transform:translateX(-140%) skewX(-20deg)}to{transform:translateX(320%) skewX(-20deg)}}
+@keyframes kit-sheen{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+@keyframes kit-ripple{from{transform:scale(0);opacity:.28}to{transform:scale(1);opacity:0}}
+@keyframes kit-ping{from{transform:scale(.9);opacity:.45}to{transform:scale(1.55);opacity:0}}
+@keyframes kit-toast-in{from{opacity:0;transform:translateX(28px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes kit-toast-up{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes kit-toast-out{to{opacity:0;transform:translateX(24px) scale(.96)}}
+@keyframes kit-toast-timer{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+.anim-fade-up,.anim-fade-in,.anim-pop{
+  animation-duration:var(--duration-enter);
+  animation-timing-function:var(--ease-out);
+  animation-fill-mode:backwards;
+  animation-delay:calc(var(--i,0) * var(--stagger));
+}
+.anim-fade-up{animation-name:kit-fade-up}
+.anim-fade-in{animation-name:kit-fade-in}
+.anim-pop{animation-name:kit-pop;animation-timing-function:var(--ease-spring)}
+
+.spin{animation:kit-spin .8s linear infinite}
+
+/* Visually hidden, still read by screen readers */
+.sr-only{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+  overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+}
+
+@media (prefers-reduced-motion:reduce){
+  /* base.css already shortens durations; delays must go too or items stay invisible while waiting */
+  .anim-fade-up,.anim-fade-in,.anim-pop{animation-delay:0s!important}
+}

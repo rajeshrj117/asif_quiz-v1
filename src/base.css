@@ -1,0 +1,76 @@
+/* ==========================================================
+   BASE — reset, document defaults, and GLOBAL form controls.
+   Plain <input>, <select>, <textarea>, <label> are styled here
+   once, so no screen has to restyle them.
+   ========================================================== */
+
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.5;
+  color:var(--c-navy);
+  background:var(--c-bg);
+  font-synthesis:none;
+  text-rendering:optimizeLegibility;
+}
+body{margin:0;min-width:320px}
+h1,h2,h3,h4{font-family:var(--font-heading);font-weight:800;color:var(--c-navy);margin:0}
+p{margin:0}
+img,svg{max-width:100%}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--c-turquoise);outline-offset:2px}
+
+/* ---- Labels ---- */
+label{display:block;font-size:var(--text-md);font-weight:700;color:var(--c-navy)}
+
+/* ---- Text inputs, dropdowns, textareas ---- */
+input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]),
+select,
+textarea{
+  width:100%;
+  padding:var(--space-3) var(--space-4);
+  font-size:var(--text-base);
+  color:var(--c-navy);
+  background:var(--c-surface);
+  border:1px solid var(--c-line);
+  border-radius:var(--radius-md);
+  outline:none;
+  transition:border-color var(--duration-fast) var(--ease),box-shadow var(--duration-fast) var(--ease);
+}
+::placeholder{color:var(--c-subtle);opacity:1}
+input:not([type=checkbox],[type=radio],[type=range],[type=file]):hover,select:hover,textarea:hover{border-color:var(--c-subtle)}
+input:not([type=checkbox],[type=radio],[type=range],[type=file]):focus,select:focus,textarea:focus{
+  border-color:var(--c-primary);box-shadow:var(--ring);
+}
+input:disabled,select:disabled,textarea:disabled{background:var(--c-bg);color:var(--c-muted);cursor:not-allowed}
+textarea{min-height:72px;resize:vertical;line-height:1.45}
+
+/* Dropdown (<select>) — one custom chevron for every dropdown */
+select{
+  appearance:none;-webkit-appearance:none;
+  padding-right:var(--space-10);
+  cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237B86AB' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right var(--space-3) center;
+}
+
+/* Checkbox / radio */
+input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--c-primary);flex:none;cursor:pointer}
+
+/* ---- Small utilities ---- */
+.grow{flex:1}
+.muted{color:var(--c-muted)}
+.centered{margin:var(--space-4) auto 0}
+.ml-auto{margin-left:auto}
+.mb-4{margin-bottom:var(--space-4)}
+.mt-4{margin-top:var(--space-4)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
